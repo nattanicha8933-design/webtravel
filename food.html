@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ร้านอาหารแนะนำรายอำเภอ | เที่ยวบ้านเรา</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .food-search-top {
+      max-width: 960px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+    .food-place-img {
+      height: 165px;
+      object-fit: cover;
+    }
+    .food-map-box {
+      width: 100%;
+      height: 145px;
+      border: 0;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="food-search-top">
+      <!-- ช่องค้นหารายอำเภอ: พิมพ์ปุ๊บเด้งไปแสดง 3 ร้านของอำเภอนั้นทันที -->
+      <div class="card shadow-sm border-0 p-4 mb-4">
+        <label for="foodDistrictSearchBox" class="h5 fw-bold text-primary mb-1">
+          ค้นหาร้านอาหารและของฝากรายอำเภอ (ครบ 8 อำเภอ จ.ประจวบคีรีขันธ์)
+        </label>
+        <p class="small text-muted mb-3">
+          พิมพ์ชื่ออำเภอ เช่น หัวหิน, ปราณบุรี, สามร้อยยอด, กุยบุรี, เมืองประจวบ, ทับสะแก, บางสะพาน, บางสะพานน้อย ระบบจะเด้งไปแสดง 3 ร้านของอำเภอนั้นทันทีโดยไม่ต้องกดปุ่ม
+        </p>
+
+        <div class="row g-2">
+          <div class="col-md-9">
+            <input
+              type="text"
+              id="foodDistrictSearchBox"
+              class="form-control form-control-lg"
+              list="all8FoodDistricts"
+              placeholder="พิมพ์ชื่ออำเภอ เช่น หัวหิน, ปราณบุรี, เมืองประจวบ..."
+              autocomplete="off"
+            >
+            <datalist id="all8FoodDistricts">
+              <option value="หัวหิน">
+              <option value="ปราณบุรี">
+              <option value="สามร้อยยอด">
+              <option value="กุยบุรี">
+              <option value="เมืองประจวบคีรีขันธ์">
+              <option value="ทับสะแก">
+              <option value="บางสะพาน">
+              <option value="บางสะพานน้อย">
+            </datalist>
+          </div>
+          <div class="col-md-3">
+            <button type="button" class="btn btn-outline-primary btn-lg w-100" onclick="resetFoodSearch()">
+              รีเซ็ต
+            </button>
+          </div>
+        </div>
+
+        <div id="foodJumpAlert" class="alert alert-info py-2 px-3 mt-3 mb-0 d-none"></div>
+      </div>
+
+      <!-- ==================== 1. อำเภอหัวหิน ==================== -->
+      <section id="food-huahin" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 1 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอหัวหิน</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอหัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.หัวหิน
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารบ้านโก.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารบ้านโก">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารบ้านโก</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารบ้านโก+หัวหิน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารบ้านโก"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารบ้านโก+หัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารบ้านอิสระ.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารบ้านอิสระ">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารบ้านอิสระ</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารบ้านอิสระ+หัวหิน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารบ้านอิสระ"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารบ้านอิสระ+หัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารมงลงเล.jpg" class="card-img-top food-place-img" alt="ร้านอาหารมงลงเล">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารมงลงเล</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารมงลงเล+หัวหิน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารมงลงเล"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารมงลงเล+หัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. อำเภอปราณบุรี ==================== -->
+      <section id="food-pranburi" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 2 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอปราณบุรี</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอปราณบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.ปราณบุรี
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารโอเอ็กซ์ซีฟู้ด.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารโอเอ็กซ์ซีฟู้ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารโอเอ็กซ์ซีฟู้ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารโอเอ็กซ์ซีฟู้ด+ปราณบุรี+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารโอเอ็กซ์ซีฟู้ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารโอเอ็กซ์ซีฟู้ด+ปราณบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอุดมโภชนา.jpeg" class="card-img-top food-place-img" alt="ร้านอุดมโภชนา">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอุดมโภชนา</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอุดมโภชนา+ปราณบุรี+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอุดมโภชนา"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอุดมโภชนา+ปราณบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/อิ่มอกอิ่มใจปราณบุรีซีฟู้ด.jpeg" class="card-img-top food-place-img" alt="อิ่มอกอิ่มใจปราณบุรีซีฟู้ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">อิ่มอกอิ่มใจปราณบุรีซีฟู้ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=อิ่มอกอิ่มใจปราณบุรีซีฟู้ด+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่อิ่มอกอิ่มใจปราณบุรีซีฟู้ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=อิ่มอกอิ่มใจปราณบุรีซีฟู้ด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 3. อำเภอสามร้อยยอด ==================== -->
+      <section id="food-samroiyod" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 3 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอสามร้อยยอด</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอสามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.สามร้อยยอด
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านยกซดซีฟู้ด.jpg" class="card-img-top food-place-img" alt="ร้านยกซดซีฟู้ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านยกซดซีฟู้ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านยกซดซีฟู้ด+สามร้อยยอด+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านยกซดซีฟู้ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านยกซดซีฟู้ด+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหาร ณ บางปู @bangpu.jpeg" class="card-img-top food-place-img" alt="ร้านอาหาร ณ บางปู @bangpu">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหาร ณ บางปู @bangpu</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหาร+ณ+บางปู+สามร้อยยอด+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหาร ณ บางปู"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+ณ+บางปู+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ครัวคุณน้อย.jpeg" class="card-img-top food-place-img" alt="ครัวคุณน้อย">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ครัวคุณน้อย</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ครัวคุณน้อย+สามร้อยยอด+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ครัวคุณน้อย"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ครัวคุณน้อย+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. อำเภอกุยบุรี ==================== -->
+      <section id="food-kuiburi" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 4 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอกุยบุรี</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอกุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.กุยบุรี
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/บ้านหินริมหาด.jpeg" class="card-img-top food-place-img" alt="บ้านหินริมหาด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">บ้านหินริมหาด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=บ้านหินริมหาด+กุยบุรี+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่บ้านหินริมหาด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=บ้านหินริมหาด+กุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านหาดถ้ำไทรซีฟู้ด.jpeg" class="card-img-top food-place-img" alt="ร้านหาดถ้ำไทรซีฟู้ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านหาดถ้ำไทรซีฟู้ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านหาดถ้ำไทรซีฟู้ด+กุยบุรี+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านหาดถ้ำไทรซีฟู้ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านหาดถ้ำไทรซีฟู้ด+กุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ครัวน้องอร KhruaNongOn.jpeg" class="card-img-top food-place-img" alt="ครัวน้องอร KhruaNongOn">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ครัวน้องอร KhruaNongOn</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ครัวน้องอร+กุยบุรี+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ครัวน้องอร"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ครัวน้องอร+กุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. อำเภอเมืองประจวบคีรีขันธ์ ==================== -->
+      <section id="food-mueang" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 5 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอเมืองประจวบคีรีขันธ์</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอเมืองประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.เมืองประจวบฯ
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารเพลินสมุทร.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารเพลินสมุทร">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารเพลินสมุทร</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารเพลินสมุทร+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารเพลินสมุทร"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารเพลินสมุทร+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารฟ้าทะลายโจร คลองวาฬ.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารฟ้าทะลายโจร คลองวาฬ">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารฟ้าทะลายโจร คลองวาฬ</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารฟ้าทะลายโจร+คลองวาฬ+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารฟ้าทะลายโจร คลองวาฬ"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารฟ้าทะลายโจร+คลองวาฬ+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/สองอ่าวซีฟู้ด.jpeg" class="card-img-top food-place-img" alt="สองอ่าวซีฟู้ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">สองอ่าวซีฟู้ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=สองอ่าวซีฟู้ด+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่สองอ่าวซีฟู้ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=สองอ่าวซีฟู้ด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 6. อำเภอทับสะแก ==================== -->
+      <section id="food-thapsakae" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 6 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอทับสะแก</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.ทับสะแก
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารเดอะบีช ทับสะแก .jpeg" class="card-img-top food-place-img" alt="ร้านอาหารเดอะบีช ทับสะแก">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารเดอะบีช ทับสะแก</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารเดอะบีช+ทับสะแก+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารเดอะบีช ทับสะแก"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารเดอะบีช+ทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านอาหารปลาทะเล.jpeg" class="card-img-top food-place-img" alt="ร้านอาหารปลาทะเล">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านอาหารปลาทะเล</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านอาหารปลาทะเล+ทับสะแก+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านอาหารปลาทะเล"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหารปลาทะเล+ทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ซ้ง ทับสะแก .jpeg" class="card-img-top food-place-img" alt="ร้านซ้ง ทับสะแก">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านซ้ง ทับสะแก</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านซ้ง+ทับสะแก+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านซ้ง ทับสะแก"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านซ้ง+ทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 7. อำเภอบางสะพาน ==================== -->
+      <section id="food-bangsaphan" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 7 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอบางสะพาน</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอบางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.บางสะพาน
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ร้านปลาทูซีฟู้ด บ้านกรูด.jpeg" class="card-img-top food-place-img" alt="ร้านปลาทูซีฟู้ด บ้านกรูด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ร้านปลาทูซีฟู้ด บ้านกรูด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ร้านปลาทูซีฟู้ด+บ้านกรูด+บางสะพาน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ร้านปลาทูซีฟู้ด บ้านกรูด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ร้านปลาทูซีฟู้ด+บ้านกรูด+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ครัวการัณย์สุข @หาดบ้านกรูด .jpeg" class="card-img-top food-place-img" alt="ครัวการัณย์สุข @หาดบ้านกรูด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ครัวการัณย์สุข @หาดบ้านกรูด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ครัวการัณย์สุข+หาดบ้านกรูด+บางสะพาน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ครัวการัณย์สุข @หาดบ้านกรูด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ครัวการัณย์สุข+หาดบ้านกรูด+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ล้านทะเลซีฟู๊ด.jpeg" class="card-img-top food-place-img" alt="ล้านทะเลซีฟู๊ด">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ล้านทะเลซีฟู๊ด</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ล้านทะเลซีฟู๊ด+บางสะพาน+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ล้านทะเลซีฟู๊ด"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ล้านทะเลซีฟู๊ด+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 8. อำเภอบางสะพานน้อย ==================== -->
+      <section id="food-bangsaphannoi" class="card shadow-sm border-0 p-4 mb-4 food-view d-none">
+        <div class="d-flex flex-wrap justify-content-between align-items-center border-bottom pb-3 mb-4 gap-2">
+          <div>
+            <span class="badge bg-primary mb-1">อำเภอที่ 8 / 8</span>
+            <h2 class="h4 fw-bold text-primary mb-0">3 ร้านแนะนำ อำเภอบางสะพานน้อย</h2>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=ร้านอาหาร+อำเภอบางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            เปิดแผนที่ร้านอาหาร อ.บางสะพานน้อย
+          </a>
+        </div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ล้านเรื่องเลbyเจ๊แสง.jpeg" class="card-img-top food-place-img" alt="ล้านเรื่องเลbyเจ๊แสง">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ล้านเรื่องเลbyเจ๊แสง</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ล้านเรื่องเล+บางสะพานน้อย+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ล้านเรื่องเลbyเจ๊แสง"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ล้านเรื่องเล+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/คาเฟ่ ฟิชเชอรี.jpeg" class="card-img-top food-place-img" alt="คาเฟ่ ฟิชเชอรี">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">คาเฟ่ ฟิชเชอรี</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=คาเฟ่+ฟิชเชอรี+บางสะพานน้อย+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่คาเฟ่ ฟิชเชอรี"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=คาเฟ่+ฟิชเชอรี+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card h-100 border">
+              <img src="images/ครัวจี๊ดจ๊าด@บางสะพานน้อย.jpeg" class="card-img-top food-place-img" alt="ครัวจี๊ดจ๊าด@บางสะพานน้อย">
+              <div class="card-body d-flex flex-column text-center">
+                <h3 class="h6 fw-bold mb-2">ครัวจี๊ดจ๊าด@บางสะพานน้อย</h3>
+                <iframe class="food-map-box" loading="lazy" allowfullscreen src="https://maps.google.com/maps?q=ครัวจี๊ดจ๊าด+บางสะพานน้อย+ประจวบคีรีขันธ์&t=&z=14&ie=UTF8&iwloc=&output=embed" title="แผนที่ครัวจี๊ดจ๊าด@บางสะพานน้อย"></iframe>
+                <a href="https://www.google.com/maps/search/?api=1&query=ครัวจี๊ดจ๊าด+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary btn-sm mt-auto">Google Maps</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <a class="button" href="places.html">กลับไปดูแหล่งท่องเที่ยว</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>นางสาวณัฎฐณิชา บุญประกอบ | 048 ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const all8FoodDistricts = [
+      { id: "food-huahin", label: "อำเภอหัวหิน", keys: ["หัวหิน"] },
+      { id: "food-pranburi", label: "อำเภอปราณบุรี", keys: ["ปราณบุรี"] },
+      { id: "food-samroiyod", label: "อำเภอสามร้อยยอด", keys: ["สามร้อยยอด"] },
+      { id: "food-kuiburi", label: "อำเภอกุยบุรี", keys: ["กุยบุรี"] },
+      { id: "food-mueang", label: "อำเภอเมืองประจวบคีรีขันธ์", keys: ["เมืองประจวบ", "ประจวบ"] },
+      { id: "food-thapsakae", label: "อำเภอทับสะแก", keys: ["ทับสะแก"] },
+      { id: "food-bangsaphan", label: "อำเภอบางสะพาน", keys: ["บางสะพาน"] },
+      { id: "food-bangsaphannoi", label: "อำเภอบางสะพานน้อย", keys: ["บางสะพานน้อย"] }
+    ];
+
+    let foodSearchTimer = null;
+
+    function openFoodDistrictById(targetId, labelText) {
+      document.querySelectorAll(".food-view").forEach(sec => {
+        sec.classList.toggle("d-none", sec.id !== targetId);
+      });
+
+      const alertBox = document.getElementById("foodJumpAlert");
+      if (labelText) {
+        alertBox.textContent = `กำลังแสดง : ${labelText} (3 ร้านแนะนำ + แผนที่ Google Maps)`;
+        alertBox.classList.remove("d-none");
+        const activeSec = document.getElementById(targetId);
+        if (activeSec) {
+          activeSec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      } else {
+        alertBox.classList.add("d-none");
+      }
+    }
+
+    document.getElementById("foodDistrictSearchBox").addEventListener("input", function () {
+      clearTimeout(foodSearchTimer);
+      const val = this.value.trim().toLowerCase();
+
+      foodSearchTimer = setTimeout(() => {
+        if (val.length < 2) return;
+
+        const found = all8FoodDistricts.find(d =>
+          d.keys.some(k => val.includes(k.toLowerCase()) || k.toLowerCase().includes(val))
+        );
+
+        if (found) {
+          openFoodDistrictById(found.id, found.label);
+        }
+      }, 350);
+    });
+
+    function resetFoodSearch() {
+      clearTimeout(foodSearchTimer);
+      document.getElementById("foodDistrictSearchBox").value = "";
+      document.querySelectorAll(".food-view").forEach(sec => sec.classList.add("d-none"));
+      document.getElementById("foodJumpAlert").classList.add("d-none");
+      document.getElementById("foodDistrictSearchBox").focus();
+    }
+  </script>
+</body>
+</html>
